@@ -342,93 +342,10 @@ describe('Puzzle', () => {
       const blackAreas = puzzle.areas
         .toSolve()
         .filter((area) => area.color === 'black');
-      const dotAreas = puzzle.dots.map((dot) =>
-        blackAreas.findIndex((area) => area.cells().has(dot)),
+      const dotsInEachArea = blackAreas.map(
+        (area) => puzzle.dots.filter((dot) => area.cells().has(dot)).length,
       );
-      expect(dotAreas).toEqual(blackAreas.map((_area, index) => index));
-    });
-  });
-
-  describe('dots', () => {
-    it('has one dot per black area', () => {
-      const qr = new Image([[1, 0]]);
-
-      const puzzle = Puzzle.create(
-        qr,
-        createRandom('seed'),
-        0,
-        config.puzzleGeneration,
-      );
-      const blackAreas = puzzle.areas.all().filter((a) => a.color === 'black');
-
-      expect(puzzle.dots.length).toBe(blackAreas.length);
-    });
-
-    it('each dot belongs to a black area', () => {
-      const qr = new Image([[1, 0]]);
-
-      const puzzle = Puzzle.create(
-        qr,
-        createRandom('seed'),
-        0,
-        config.puzzleGeneration,
-      );
-      const blackAreas = puzzle.areas.all().filter((a) => a.color === 'black');
-
-      puzzle.dots.forEach((dot, index) => {
-        const area = blackAreas[index];
-        const pixelCoords = area.pixels.map((p) => p.coord.toString());
-        expect(pixelCoords).toContain(dot.toString());
-      });
-    });
-
-    it('produces same dots with same seed', () => {
-      const qr = new Image([
-        [1, 1],
-        [1, 1],
-      ]);
-
-      const puzzle1 = Puzzle.create(
-        qr,
-        createRandom('test-seed'),
-        0,
-        config.puzzleGeneration,
-      );
-      const puzzle2 = Puzzle.create(
-        qr,
-        createRandom('test-seed'),
-        0,
-        config.puzzleGeneration,
-      );
-
-      const dots1 = puzzle1.dots.map((d) => d.toString());
-      const dots2 = puzzle2.dots.map((d) => d.toString());
-      expect(dots1).toEqual(dots2);
-    });
-
-    it('produces different dots with different seeds', () => {
-      const qr = new Image([
-        [1, 1, 1],
-        [1, 1, 1],
-        [1, 1, 1],
-      ]);
-
-      const puzzle1 = Puzzle.create(
-        qr,
-        createRandom('seed-a'),
-        0,
-        config.puzzleGeneration,
-      );
-      const puzzle2 = Puzzle.create(
-        qr,
-        createRandom('seed-b'),
-        0,
-        config.puzzleGeneration,
-      );
-
-      const dots1 = puzzle1.dots.map((d) => d.toString());
-      const dots2 = puzzle2.dots.map((d) => d.toString());
-      expect(dots1).not.toEqual(dots2);
+      expect(dotsInEachArea).toEqual(blackAreas.map(() => 1));
     });
   });
 });

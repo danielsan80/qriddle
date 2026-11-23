@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Coord, CoordSet, Image } from '../image';
 import { createRandom } from '../../util';
-import { AreaStore } from './area';
+import { type Area, AreaStore } from './area';
 import { chooseDots } from './dot';
 
 function dotsOf(image: Image, seed: string, prefilledCells: CoordSet): Coord[] {
@@ -9,6 +9,10 @@ function dotsOf(image: Image, seed: string, prefilledCells: CoordSet): Coord[] {
     new AreaStore(image, prefilledCells).toSolve(),
     createRandom(seed),
   );
+}
+
+function dotsIn(area: Area, dots: Coord[]): number {
+  return dots.filter((dot) => area.cells().has(dot)).length;
 }
 
 describe('chooseDots', () => {
@@ -56,56 +60,16 @@ describe('chooseDots', () => {
     );
   });
 
-  it('returns one dot per black area', () => {
+  it('puts one dot in each black area and none in the white ones', () => {
     const image = new Image([
-      [1, 1, 0, 0],
-      [1, 1, 0, 0],
+      [1, 1, 0, 0, 1, 1, 0, 0],
+      [1, 1, 0, 0, 1, 1, 0, 0],
     ]);
 
     const dots = dotsOf(image, 'seed', CoordSet.empty());
-    const blackAreas = new AreaStore(image, CoordSet.empty())
-      .all()
-      .filter((a) => a.color === 'black');
 
-    expect(dots.length).toBe(blackAreas.length);
-  });
-
-  it('each dot belongs to exactly one black area', () => {
-    const image = new Image([
-      [1, 0, 1, 0],
-      [1, 0, 1, 0],
-    ]);
-
-    const dots = dotsOf(image, 'seed', CoordSet.empty());
-    const blackAreas = new AreaStore(image, CoordSet.empty())
-      .all()
-      .filter((a) => a.color === 'black');
-
-    for (const dot of dots) {
-      const containingAreas = blackAreas.filter((area) =>
-        area.pixels.some((p) => p.coord.toString() === dot.toString()),
-      );
-      expect(containingAreas.length).toBe(1);
-    }
-  });
-
-  it('every black area contains exactly one dot', () => {
-    const image = new Image([
-      [1, 0, 1, 0],
-      [1, 0, 1, 0],
-    ]);
-
-    const dots = dotsOf(image, 'seed', CoordSet.empty());
-    const blackAreas = new AreaStore(image, CoordSet.empty())
-      .all()
-      .filter((a) => a.color === 'black');
-
-    for (const area of blackAreas) {
-      const dotsInArea = dots.filter((dot) =>
-        area.pixels.some((p) => p.coord.toString() === dot.toString()),
-      );
-      expect(dotsInArea.length).toBe(1);
-    }
+    const areas = new AreaStore(image, CoordSet.empty()).toSolve();
+    expect(areas.map((area) => dotsIn(area, dots))).toEqual([1, 0, 1, 0]);
   });
 
   it('returns empty array for all-white image', () => {
