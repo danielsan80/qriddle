@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Coord, CoordSet, directions, Image, Visited } from '../image';
+import { Coord, CoordSet, Image } from '../image';
 import { createRandom } from '../../util';
 import { config } from '../../config';
 import { AreaStore } from './area';
@@ -75,37 +75,23 @@ describe('digPaths', () => {
     ]);
   });
 
-  it('connects all pixels in an area (spanning tree)', () => {
+  it('connects all the cells of an area', () => {
     const image = new Image([
-      [1, 1, 1],
-      [1, 1, 1],
-      [1, 1, 1],
+      [1, 1, 1, 1],
+      [1, 1, 1, 1],
+      [1, 1, 1, 1],
+      [1, 1, 1, 1],
     ]);
 
     const edges = dig(image, 'seed', CoordSet.empty());
     const areas = new AreaStore(image, CoordSet.empty());
 
     const area = areas.at(0)!;
-    const start = area.pixels[0];
-    const visited = Visited.create(image.size);
-    const queue = [start.coord];
-    visited.mark(start.coord);
+    const start = area.pixels[0].coord;
 
-    while (queue.length > 0) {
-      const coord = queue.shift()!;
-
-      for (const dir of directions) {
-        if (!edges.get(coord, dir).hasWall) {
-          const neighbor = coord.goTo(dir);
-          if (!visited.has(neighbor) && image.has(neighbor)) {
-            visited.mark(neighbor);
-            queue.push(neighbor);
-          }
-        }
-      }
-    }
-
-    expect(visited.size).toBe(area.pixels.length);
+    expect(new EdgeStoreDriver(edges).reachableCellsFrom(start)).toEqual(
+      area.cells(),
+    );
   });
 
   describe('with prefilled cells', () => {

@@ -1,5 +1,6 @@
-import { Coord, directions } from '../image';
+import { Coord, CoordSet, directions } from '../image';
 import { type Edge, type EdgeStore } from './edge';
+import { reachableCellsFrom } from './reachability.testing';
 
 type EdgeFilter = (edge: Edge) => boolean;
 
@@ -8,6 +9,14 @@ export class EdgeStoreDriver {
 
   constructor(edgeStore: EdgeStore) {
     this.edgeStore = edgeStore;
+  }
+
+  reachableCellsFrom(start: Coord): CoordSet {
+    return reachableCellsFrom(
+      start,
+      this.edgeStore.imageSize,
+      (coord, direction) => this.edgeStore.get(coord, direction).hasWall,
+    );
   }
 
   wallMap(): string[][] {
