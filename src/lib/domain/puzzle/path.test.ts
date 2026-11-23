@@ -55,15 +55,10 @@ describe('digPaths', () => {
 
     const edges = dig(image, 'seed', CoordSet.empty());
 
-    expect(edges.get(new Coord(0, 0), 'north').hasWall).toBe(true);
-    expect(edges.get(new Coord(0, 0), 'west').hasWall).toBe(true);
-    expect(edges.get(new Coord(0, 1), 'north').hasWall).toBe(true);
-    expect(edges.get(new Coord(0, 1), 'east').hasWall).toBe(true);
-
-    expect(edges.get(new Coord(1, 0), 'south').hasWall).toBe(true);
-    expect(edges.get(new Coord(1, 0), 'west').hasWall).toBe(true);
-    expect(edges.get(new Coord(1, 1), 'south').hasWall).toBe(true);
-    expect(edges.get(new Coord(1, 1), 'east').hasWall).toBe(true);
+    expect(new EdgeStoreDriver(edges).wallMap()).toEqual([
+      ['NEW', 'NEW'],
+      ['SW', 'ES'],
+    ]);
   });
 
   it('preserves walls between different colors', () => {
@@ -74,10 +69,10 @@ describe('digPaths', () => {
 
     const edges = dig(image, 'seed', CoordSet.empty());
 
-    expect(edges.get(new Coord(0, 0), 'east').hasWall).toBe(true);
-    expect(edges.get(new Coord(1, 0), 'east').hasWall).toBe(true);
-    expect(edges.get(new Coord(0, 1), 'west').hasWall).toBe(true);
-    expect(edges.get(new Coord(1, 1), 'west').hasWall).toBe(true);
+    expect(new EdgeStoreDriver(edges).wallMap()).toEqual([
+      ['NEW', 'NEW'],
+      ['ESW', 'ESW'],
+    ]);
   });
 
   it('connects all pixels in an area (spanning tree)', () => {
