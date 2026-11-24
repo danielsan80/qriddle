@@ -3,7 +3,6 @@ import { Coord, CoordSet, Image } from '../image';
 import { createRandom } from '../../util';
 import { choosePrefilledModules } from './prefill';
 
-const blackModules = 17;
 const qr = new Image([
   [1, 0, 1, 1, 0],
   [1, 1, 0, 1, 1],
@@ -40,12 +39,32 @@ describe('choosePrefilledModules', () => {
     );
   });
 
-  it(`rounds down to the nearest: 30% of ${blackModules} black modules is 5`, () => {
-    expect(choose('seed', 30).size).toBe(5);
+  it('rounds down to the nearest: 30% of 7 black modules is 2', () => {
+    const sevenBlackModules = new Image([
+      [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
+    ]);
+
+    const prefilled = choosePrefilledModules(
+      sevenBlackModules,
+      30,
+      createRandom('seed'),
+    );
+
+    expect(prefilled.size).toBe(2);
   });
 
-  it(`rounds up to the nearest: 40% of ${blackModules} black modules is 7`, () => {
-    expect(choose('seed', 40).size).toBe(7);
+  it('rounds up to the nearest: 40% of 7 black modules is 3', () => {
+    const sevenBlackModules = new Image([
+      [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
+    ]);
+
+    const prefilled = choosePrefilledModules(
+      sevenBlackModules,
+      40,
+      createRandom('seed'),
+    );
+
+    expect(prefilled.size).toBe(3);
   });
 
   it('rejects a percentage below 0', () => {
