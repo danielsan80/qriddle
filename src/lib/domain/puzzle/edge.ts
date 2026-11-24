@@ -1,4 +1,5 @@
 import { Coord, Image, type Direction, type Size } from '../image';
+import { EdgeMap } from './edgeMap';
 
 export class Edge {
   readonly isExternal: boolean;
@@ -15,35 +16,6 @@ export class Edge {
 
   static internal(hasWall: boolean): Edge {
     return new Edge(false, hasWall);
-  }
-}
-
-export function edgeKey(a: Coord, b: Coord): string {
-  if (a.distance(b) !== 1) {
-    throw new Error('edgeKey: coordinates must be adjacent');
-  }
-  const [first, second] =
-    a.row < b.row || (a.row === b.row && a.col < b.col) ? [a, b] : [b, a];
-  return `${first}-${second}`;
-}
-
-export class EdgeMap<T> {
-  private map = new Map<string, T>();
-
-  set(a: Coord, b: Coord, value: T): void {
-    this.map.set(edgeKey(a, b), value);
-  }
-
-  get(a: Coord, b: Coord): T | undefined {
-    return this.map.get(edgeKey(a, b));
-  }
-
-  has(a: Coord, b: Coord): boolean {
-    return this.map.has(edgeKey(a, b));
-  }
-
-  unset(a: Coord, b: Coord): void {
-    this.map.delete(edgeKey(a, b));
   }
 }
 
