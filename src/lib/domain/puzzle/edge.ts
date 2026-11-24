@@ -75,9 +75,7 @@ export class EdgeStore {
     if (pixel.color !== neighbor.color) {
       throw new Error('Cannot remove wall between different colors');
     }
-    if (this.hasWallOverrides.has(coord, neighborCoord)) {
-      this.hasWallOverrides.unset(coord, neighborCoord);
-    }
+    this.hasWallOverrides.unset(coord, neighborCoord);
   }
 
   private addAllWalls(): void {
