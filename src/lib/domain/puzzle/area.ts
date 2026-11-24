@@ -62,10 +62,6 @@ export class AreaStore {
     this.areas.forEach(callback);
   }
 
-  map<T>(callback: (area: Area) => T): T[] {
-    return this.areas.map(callback);
-  }
-
   all(): Area[] {
     return this.areas;
   }

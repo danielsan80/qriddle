@@ -24,7 +24,6 @@ export function digPaths(
   puzzleConfig: PuzzleConfig,
 ): void {
   for (const area of areas) {
-    if (area.pixels.length <= 1) continue;
     digAreaPaths(area, edges, random, puzzleConfig);
   }
 }

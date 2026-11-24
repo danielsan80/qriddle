@@ -16,10 +16,6 @@ export class Edge {
   static internal(hasWall: boolean): Edge {
     return new Edge(false, hasWall);
   }
-
-  withWall(hasWall: boolean): Edge {
-    return new Edge(this.isExternal, hasWall);
-  }
 }
 
 export function edgeKey(a: Coord, b: Coord): string {
