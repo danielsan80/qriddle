@@ -18,7 +18,7 @@ export class PuzzleDriver {
     );
   }
 
-  open2x2BlocksOutsidePrefill(): CoordSet {
+  open2x2BlocksInAreasToSolve(): CoordSet {
     const { rows, cols } = this.puzzle.image.size;
     const blocks: Coord[] = [];
     for (let row = 0; row < rows - 1; row++) {

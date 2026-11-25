@@ -311,7 +311,7 @@ describe('Puzzle', () => {
           config.puzzleGeneration,
         );
 
-        expect(new PuzzleDriver(puzzle).open2x2BlocksOutsidePrefill()).toEqual(
+        expect(new PuzzleDriver(puzzle).open2x2BlocksInAreasToSolve()).toEqual(
           CoordSet.empty(),
         );
       });
