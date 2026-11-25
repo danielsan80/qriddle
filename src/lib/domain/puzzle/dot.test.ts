@@ -38,8 +38,8 @@ describe('chooseDots', () => {
     const dots1 = dotsOf(image, 'test-seed', CoordSet.empty());
     const dots2 = dotsOf(image, 'test-seed', CoordSet.empty());
 
-    expect(dots1.map((d) => d.toString())).toEqual(
-      dots2.map((d) => d.toString()),
+    expect(dots1.map((dot) => dot.toString())).toEqual(
+      dots2.map((dot) => dot.toString()),
     );
   });
 
@@ -55,8 +55,8 @@ describe('chooseDots', () => {
     const dots1 = dotsOf(image, 'seed-a', CoordSet.empty());
     const dots2 = dotsOf(image, 'seed-b', CoordSet.empty());
 
-    expect(dots1.map((d) => d.toString())).not.toEqual(
-      dots2.map((d) => d.toString()),
+    expect(dots1.map((dot) => dot.toString())).not.toEqual(
+      dots2.map((dot) => dot.toString()),
     );
   });
 

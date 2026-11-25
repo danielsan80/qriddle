@@ -29,9 +29,9 @@ export class Image {
 
   constructor(matrix: Matrix) {
     this.size = new Size(matrix.length, matrix[0]?.length ?? 0);
-    this.pixels = matrix.map((row, i) =>
-      row.map((value, j) => {
-        const coord = new Coord(i, j);
+    this.pixels = matrix.map((values, row) =>
+      values.map((value, col) => {
+        const coord = new Coord(row, col);
         const color: Color = value === 1 ? 'black' : 'white';
         return new Pixel(coord, color);
       }),
