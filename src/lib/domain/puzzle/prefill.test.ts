@@ -20,7 +20,7 @@ describe('choosePrefilledModules', () => {
     expect(choose('seed', 0)).toEqual(CoordSet.empty());
   });
 
-  it('leaves the random untouched at 0%, so a seed gives the puzzle it gave before the prefill', () => {
+  it('leaves the random untouched at 0%', () => {
     const random = vi.fn(createRandom('seed'));
 
     choosePrefilledModules(qr, 0, random);
