@@ -2,7 +2,7 @@ import { Coord, CoordSet, Image, type Direction } from '../image';
 import { AreaStore } from './area';
 import { chooseDots } from './dot';
 import { EdgeStore } from './edge';
-import { digPaths, openAreas } from './path';
+import { digPaths, openPrefilledAreas } from './path';
 import { choosePrefilledModules } from './prefill';
 import { type PuzzleConfig } from './puzzleConfig';
 import { type RandomFn } from './random';
@@ -49,9 +49,9 @@ export class Puzzle {
     const image = qr.x2();
     const areas = new AreaStore(image, prefilledCells);
     const edges = EdgeStore.walled(image);
-    openAreas(areas.prefilled(), edges);
-    digPaths(areas.toSolve(), edges, random, puzzleConfig);
-    const dots = chooseDots(areas.toSolve(), random);
+    openPrefilledAreas(areas, edges);
+    digPaths(areas, edges, random, puzzleConfig);
+    const dots = chooseDots(areas, random);
     return new Puzzle(
       qr,
       image,

@@ -1,11 +1,11 @@
 import { Coord, directions, type Direction, Visited } from '../image';
 import { type RandomFn } from './random';
-import { type Area } from './area';
+import { type Area, type AreaStore } from './area';
 import { EdgeStore } from './edge';
 import { type PuzzleConfig } from './puzzleConfig';
 
-export function openAreas(areas: Area[], edges: EdgeStore): void {
-  for (const area of areas) {
+export function openPrefilledAreas(areas: AreaStore, edges: EdgeStore): void {
+  for (const area of areas.prefilled()) {
     const cells = area.cells();
     for (const pixel of area.pixels) {
       for (const direction of ['east', 'south'] as const) {
@@ -18,12 +18,12 @@ export function openAreas(areas: Area[], edges: EdgeStore): void {
 }
 
 export function digPaths(
-  areas: Area[],
+  areas: AreaStore,
   edges: EdgeStore,
   random: RandomFn,
   puzzleConfig: PuzzleConfig,
 ): void {
-  for (const area of areas) {
+  for (const area of areas.toSolve()) {
     digAreaPaths(area, edges, random, puzzleConfig);
   }
 }

@@ -1,12 +1,10 @@
 import { Coord } from '../image';
 import { type RandomFn } from './random';
-import { type Area } from './area';
+import { type AreaStore } from './area';
 
-export function chooseDots(areasToSolve: Area[], random: RandomFn): Coord[] {
-  if (areasToSolve.some((area) => area.kind === 'prefilled')) {
-    throw new Error('A prefilled area gets no dot');
-  }
-  return areasToSolve
+export function chooseDots(areas: AreaStore, random: RandomFn): Coord[] {
+  return areas
+    .toSolve()
     .filter((area) => area.color === 'black')
     .map((area) => {
       const index = Math.floor(random() * area.pixels.length);

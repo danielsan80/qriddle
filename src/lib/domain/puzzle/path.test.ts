@@ -5,13 +5,13 @@ import { config } from '../../config';
 import { AreaStore } from './area';
 import { EdgeStore } from './edge';
 import { EdgeStoreDriver } from './edge.driver';
-import { digPaths, openAreas } from './path';
+import { digPaths, openPrefilledAreas } from './path';
 
 function dig(image: Image, seed: string, prefilledCells: CoordSet): EdgeStore {
   const areas = new AreaStore(image, prefilledCells);
   const edges = EdgeStore.walled(image);
-  openAreas(areas.prefilled(), edges);
-  digPaths(areas.toSolve(), edges, createRandom(seed), config.puzzleGeneration);
+  openPrefilledAreas(areas, edges);
+  digPaths(areas, edges, createRandom(seed), config.puzzleGeneration);
   return edges;
 }
 
@@ -110,7 +110,7 @@ describe('digPaths', () => {
       const areas = new AreaStore(image, prefilledCells);
       const edges = EdgeStore.walled(image);
 
-      openAreas(areas.prefilled(), edges);
+      openPrefilledAreas(areas, edges);
 
       const insideTheModule = [
         [new Coord(0, 0), 'east'],

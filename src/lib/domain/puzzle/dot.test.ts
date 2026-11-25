@@ -5,10 +5,7 @@ import { type Area, AreaStore } from './area';
 import { chooseDots } from './dot';
 
 function dotsOf(image: Image, seed: string, prefilledCells: CoordSet): Coord[] {
-  return chooseDots(
-    new AreaStore(image, prefilledCells).toSolve(),
-    createRandom(seed),
-  );
+  return chooseDots(new AreaStore(image, prefilledCells), createRandom(seed));
 }
 
 function dotsIn(area: Area, dots: Coord[]): number {
@@ -16,18 +13,6 @@ function dotsIn(area: Area, dots: Coord[]): number {
 }
 
 describe('chooseDots', () => {
-  it('rejects a prefilled area', () => {
-    const image = new Image([[1]]);
-    const prefilled = new AreaStore(
-      image,
-      CoordSet.create([new Coord(0, 0)]),
-    ).prefilled();
-
-    expect(() => chooseDots(prefilled, createRandom('seed'))).toThrow(
-      'A prefilled area gets no dot',
-    );
-  });
-
   it('produces same result with same seed', () => {
     const image = new Image([
       [1, 1, 1],
