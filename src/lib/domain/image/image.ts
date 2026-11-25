@@ -27,7 +27,7 @@ export class Image {
   readonly size: Size;
   private readonly pixels: Pixel[][];
 
-  constructor(matrix: number[][]) {
+  constructor(matrix: Matrix) {
     this.size = new Size(matrix.length, matrix[0]?.length ?? 0);
     this.pixels = matrix.map((row, i) =>
       row.map((value, j) => {
