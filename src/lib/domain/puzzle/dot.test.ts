@@ -13,36 +13,15 @@ function dotsIn(area: Area, dots: Coord[]): number {
 }
 
 describe('chooseDots', () => {
-  it('produces same result with same seed', () => {
+  it('chooses the cell of each dot from the random', () => {
     const image = new Image([
-      [1, 1, 1],
-      [1, 1, 1],
-      [1, 1, 1],
+      [1, 1, 0, 1, 1],
+      [1, 1, 0, 1, 1],
     ]);
 
-    const dots1 = dotsOf(image, 'test-seed', CoordSet.empty());
-    const dots2 = dotsOf(image, 'test-seed', CoordSet.empty());
+    const dots = dotsOf(image, 'seed', CoordSet.empty());
 
-    expect(dots1.map((dot) => dot.toString())).toEqual(
-      dots2.map((dot) => dot.toString()),
-    );
-  });
-
-  it('produces different results with different seeds', () => {
-    const image = new Image([
-      [1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 1],
-    ]);
-
-    const dots1 = dotsOf(image, 'seed-a', CoordSet.empty());
-    const dots2 = dotsOf(image, 'seed-b', CoordSet.empty());
-
-    expect(dots1.map((dot) => dot.toString())).not.toEqual(
-      dots2.map((dot) => dot.toString()),
-    );
+    expect(dots).toEqual([new Coord(0, 1), new Coord(0, 3)]);
   });
 
   it('puts one dot in each black area and none in the white ones', () => {

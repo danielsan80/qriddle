@@ -4,13 +4,16 @@ import { aPuzzle } from './puzzle.mother';
 import { ALL_WALLS, PuzzleText } from './puzzleText.testing';
 
 describe('PuzzleText', () => {
-  const qr = new Image([
-    [1, 1],
-    [1, 0],
-  ]);
-  const puzzleText = PuzzleText.create(aPuzzle({ qr }));
-
   it('draws all the walls without the cells', () => {
+    const puzzleText = PuzzleText.create(
+      aPuzzle({
+        qr: new Image([
+          [1, 1],
+          [1, 0],
+        ]),
+      }),
+    );
+
     expect(puzzleText.walls(ALL_WALLS)).toBe(
       puzzleText.full().replace(/[◾◻◉]/g, ' '),
     );

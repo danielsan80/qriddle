@@ -15,35 +15,21 @@ function dig(image: Image, seed: string, prefilledCells: CoordSet): EdgeStore {
 }
 
 describe('PathDigger', () => {
-  it('produces same result with same seed', () => {
+  it('goes straight whenever it can with a straight bias of 1', () => {
     const image = new Image([
-      [1, 1, 1],
-      [1, 1, 1],
-      [1, 1, 1],
+      [1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1],
     ]);
 
-    const edges1 = dig(image, 'test-seed', CoordSet.empty());
-    const edges2 = dig(image, 'test-seed', CoordSet.empty());
-
-    expect(new EdgeStoreDriver(edges1).wallMap()).toEqual(
-      new EdgeStoreDriver(edges2).wallMap(),
+    const edges = new PathDigger({ biasStraight: 1 }).dig(
+      new AreaStore(image, CoordSet.empty()),
+      createRandom('seed'),
     );
-  });
 
-  it('produces different results with different seeds', () => {
-    const image = new Image([
-      [1, 1, 1, 1],
-      [1, 1, 1, 1],
-      [1, 1, 1, 1],
-      [1, 1, 1, 1],
+    expect(new EdgeStoreDriver(edges).wallMap()).toEqual([
+      ['NW', 'N', 'NS', 'NS', 'NS', 'NE'],
+      ['ESW', 'ESW', 'NSW', 'NS', 'NS', 'ES'],
     ]);
-
-    const edges1 = dig(image, 'seed-a', CoordSet.empty());
-    const edges2 = dig(image, 'seed-b', CoordSet.empty());
-
-    expect(new EdgeStoreDriver(edges1).wallMap()).not.toEqual(
-      new EdgeStoreDriver(edges2).wallMap(),
-    );
   });
 
   it('preserves external walls', () => {
