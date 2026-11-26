@@ -12,11 +12,18 @@ describe('EdgeStore', () => {
     ]);
     const edgeStoreDriver = new EdgeStoreDriver(EdgeStore.walled(image));
 
-    expect(edgeStoreDriver.externalMap()).toEqual([
-      ['NW', 'N', 'NE'],
-      ['W', '-', 'E'],
-      ['SW', 'S', 'ES'],
-    ]);
+    // prettier-ignore
+    expect(edgeStoreDriver.externalEdges()).toBe(
+      [
+        '╔═════╗',
+        '║     ║',
+        '║     ║',
+        '║     ║',
+        '║     ║',
+        '║     ║',
+        '╚═════╝',
+      ].join('\n'),
+    );
   });
 
   it('starts with a wall on every edge', () => {
@@ -27,11 +34,18 @@ describe('EdgeStore', () => {
     ]);
     const edgeStoreDriver = new EdgeStoreDriver(EdgeStore.walled(image));
 
-    expect(edgeStoreDriver.wallMap()).toEqual([
-      ['NESW', 'NESW', 'NESW'],
-      ['NESW', 'NESW', 'NESW'],
-      ['NESW', 'NESW', 'NESW'],
-    ]);
+    // prettier-ignore
+    expect(edgeStoreDriver.walls()).toBe(
+      [
+        '╔═╤═╤═╗',
+        '║ │ │ ║',
+        '╟─┼─┼─╢',
+        '║ │ │ ║',
+        '╟─┼─┼─╢',
+        '║ │ │ ║',
+        '╚═╧═╧═╝',
+      ].join('\n'),
+    );
   });
 
   it('removes a wall', () => {
@@ -39,7 +53,14 @@ describe('EdgeStore', () => {
 
     edgeStore.removeWall(new Coord(0, 0), 'east');
 
-    expect(new EdgeStoreDriver(edgeStore).wallMap()).toEqual([['NSW', 'NES']]);
+    // prettier-ignore
+    expect(new EdgeStoreDriver(edgeStore).walls()).toBe(
+      [
+        '╔═══╗',
+        '║   ║',
+        '╚═══╝',
+      ].join('\n'),
+    );
   });
 
   it('has walls between different colors and on the margin', () => {
@@ -49,10 +70,16 @@ describe('EdgeStore', () => {
     ]);
     const edgeStoreDriver = new EdgeStoreDriver(EdgeStore.create(image));
 
-    expect(edgeStoreDriver.wallMap()).toEqual([
-      ['NEW', 'NEW'],
-      ['ESW', 'ESW'],
-    ]);
+    // prettier-ignore
+    expect(edgeStoreDriver.walls()).toBe(
+      [
+        '╔═╤═╗',
+        '║ │ ║',
+        '║ │ ║',
+        '║ │ ║',
+        '╚═╧═╝',
+      ].join('\n'),
+    );
   });
 
   it('has no walls between same colors', () => {
@@ -62,10 +89,16 @@ describe('EdgeStore', () => {
     ]);
     const edgeStoreDriver = new EdgeStoreDriver(EdgeStore.create(image));
 
-    expect(edgeStoreDriver.wallMap()).toEqual([
-      ['NW', 'NE'],
-      ['SW', 'ES'],
-    ]);
+    // prettier-ignore
+    expect(edgeStoreDriver.walls()).toBe(
+      [
+        '╔═══╗',
+        '║   ║',
+        '║   ║',
+        '║   ║',
+        '╚═══╝',
+      ].join('\n'),
+    );
   });
 
   it('adds a wall', () => {
@@ -73,9 +106,14 @@ describe('EdgeStore', () => {
 
     edgeStore.addWall(new Coord(0, 0), 'east');
 
-    expect(new EdgeStoreDriver(edgeStore).wallMap()).toEqual([
-      ['NESW', 'NESW'],
-    ]);
+    // prettier-ignore
+    expect(new EdgeStoreDriver(edgeStore).walls()).toBe(
+      [
+        '╔═╤═╗',
+        '║ │ ║',
+        '╚═╧═╝',
+      ].join('\n'),
+    );
   });
 
   it('refuses to remove a wall between different colors', () => {

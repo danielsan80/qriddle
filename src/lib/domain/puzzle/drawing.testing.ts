@@ -12,7 +12,7 @@ export function cellSymbol(kind: AreaKind, color: Color): string {
   return color === 'black' ? '◾' : '◻';
 }
 
-export function initialOf(direction: Direction): string {
+function initialOf(direction: Direction): string {
   return direction[0].toUpperCase();
 }
 

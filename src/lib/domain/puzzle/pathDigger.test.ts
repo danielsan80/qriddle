@@ -26,10 +26,16 @@ describe('PathDigger', () => {
       createRandom('seed'),
     );
 
-    expect(new EdgeStoreDriver(edges).wallMap()).toEqual([
-      ['NW', 'N', 'NS', 'NS', 'NS', 'NE'],
-      ['ESW', 'ESW', 'NSW', 'NS', 'NS', 'ES'],
-    ]);
+    // prettier-ignore
+    expect(new EdgeStoreDriver(edges).walls()).toBe(
+      [
+        '╔═══════════╗',
+        '║           ║',
+        '║ ╷ ┌─────╴ ║',
+        '║ │ │       ║',
+        '╚═╧═╧═══════╝',
+      ].join('\n'),
+    );
   });
 
   it('preserves external walls', () => {
@@ -40,10 +46,16 @@ describe('PathDigger', () => {
 
     const edges = dig(image, 'seed', CoordSet.empty());
 
-    expect(new EdgeStoreDriver(edges).wallMap()).toEqual([
-      ['NEW', 'NEW'],
-      ['SW', 'ES'],
-    ]);
+    // prettier-ignore
+    expect(new EdgeStoreDriver(edges).walls()).toBe(
+      [
+        '╔═╤═╗',
+        '║ │ ║',
+        '║ ╵ ║',
+        '║   ║',
+        '╚═══╝',
+      ].join('\n'),
+    );
   });
 
   it('preserves walls between different colors', () => {
@@ -54,10 +66,16 @@ describe('PathDigger', () => {
 
     const edges = dig(image, 'seed', CoordSet.empty());
 
-    expect(new EdgeStoreDriver(edges).wallMap()).toEqual([
-      ['NEW', 'NEW'],
-      ['ESW', 'ESW'],
-    ]);
+    // prettier-ignore
+    expect(new EdgeStoreDriver(edges).walls()).toBe(
+      [
+        '╔═╤═╗',
+        '║ │ ║',
+        '║ │ ║',
+        '║ │ ║',
+        '╚═╧═╝',
+      ].join('\n'),
+    );
   });
 
   it('connects all the cells of an area', () => {
@@ -74,6 +92,7 @@ describe('PathDigger', () => {
     const area = areas.at(0)!;
     const start = area.pixels[0].coord;
 
+    // prettier-ignore
     expect(new EdgeStoreDriver(edges).reachableCellsFrom(start)).toEqual(
       area.cells(),
     );
@@ -94,10 +113,11 @@ describe('PathDigger', () => {
     it('opens the prefilled module inside and walls it from the area to solve', () => {
       const edges = dig(image, 'seed', prefilledCells);
 
-      expect(new EdgeStoreDriver(edges).wallMap()).toEqual([
-        ['NW', 'NE', 'NEW', 'NEW'],
-        ['SW', 'ES', 'SW', 'ES'],
-      ]);
+      expect(new EdgeStoreDriver(edges).walls()).toBe(
+        ['╔═══╤═╤═╗', '║   │ │ ║', '║   │ ╵ ║', '║   │   ║', '╚═══╧═══╝'].join(
+          '\n',
+        ),
+      );
     });
   });
 });
