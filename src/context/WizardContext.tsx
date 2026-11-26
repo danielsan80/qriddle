@@ -53,7 +53,7 @@ export function WizardProvider({ children }: { children: React.ReactNode }) {
     [qrText],
   );
   const puzzle = useMemo(
-    () => (qr ? puzzleFactory.create(qr, seed, prefillPercentage) : null),
+    () => (qr ? puzzleFactory.create({ qr, seed, prefillPercentage }) : null),
     [qr, seed, prefillPercentage],
   );
 

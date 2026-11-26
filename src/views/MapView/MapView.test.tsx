@@ -109,11 +109,11 @@ describe('MapView prefill', () => {
   const mapViewPage = new MapViewPage();
 
   function puzzleWithPrefill(prefillPercentage: number): Puzzle {
-    return puzzleFactory.create(
-      new Image(getQRMatrix(cardSpec.qrText).matrix),
-      cardSpec.seed,
+    return puzzleFactory.create({
+      qr: new Image(getQRMatrix(cardSpec.qrText).matrix),
+      seed: cardSpec.seed,
       prefillPercentage,
-    );
+    });
   }
 
   function expectTheQrOfThePuzzleDrawn(puzzle: Puzzle) {

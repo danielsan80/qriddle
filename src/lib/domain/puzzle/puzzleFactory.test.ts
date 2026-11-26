@@ -16,8 +16,8 @@ describe('PuzzleFactory', () => {
   );
 
   it('creates the puzzle with the random of the seed', () => {
-    expect(puzzleFactory.create(qr, 'seed', 50)).toEqual(
-      aPuzzle({ qr, seed: 'seed', prefillPercentage: 50 }),
-    );
+    expect(
+      puzzleFactory.create({ qr, seed: 'seed', prefillPercentage: 50 }),
+    ).toEqual(aPuzzle({ qr, seed: 'seed', prefillPercentage: 50 }));
   });
 });
