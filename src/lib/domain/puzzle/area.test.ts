@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Coord, CoordSet, Image } from '../image';
 import { Area, AreaStore } from './area';
+import { cellSymbol } from './drawing.testing';
 
 describe('Area', () => {
   const image = new Image([[1, 1, 0]]);
@@ -44,8 +45,7 @@ describe('AreaStore', () => {
   function mapAreas(image: Image, store: AreaStore): string[][] {
     const areaMap = new Map<string, string>();
     store.forEach((area, index) => {
-      const symbol =
-        area.kind === 'prefilled' ? '■' : area.color === 'black' ? '◾' : '◻';
+      const symbol = cellSymbol(area.kind, area.color);
       area.pixels.forEach((pixel) => {
         areaMap.set(pixel.coord.toString(), `${index}${symbol}`);
       });

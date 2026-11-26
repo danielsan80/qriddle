@@ -1,5 +1,6 @@
 import { Coord, CoordSet, directions } from '../image';
 import { type Edge, type EdgeStore } from './edge';
+import { initialOf } from './drawing.testing';
 import { reachableCellsFrom } from './reachability.testing';
 
 type EdgeFilter = (edge: Edge) => boolean;
@@ -43,7 +44,7 @@ export class EdgeStoreDriver {
   private initialsOf(coord: Coord, edgeFilter: EdgeFilter): string {
     const initials = directions
       .filter((direction) => edgeFilter(this.edgeStore.get(coord, direction)))
-      .map((direction) => direction[0].toUpperCase());
+      .map(initialOf);
     return initials.join('') || '-';
   }
 }

@@ -1,4 +1,6 @@
 import { Coord, directions, type Direction, type Size } from '../image';
+import { type Area } from './area';
+import { cellSymbol, initialOf } from './drawing.testing';
 import { type Puzzle } from './puzzle';
 
 export type WallKind = 'external' | 'betweenAreas' | 'insideArea';
@@ -37,17 +39,19 @@ export class PuzzleText {
   }
 
   private inSameArea(coord: Coord, other: Coord): boolean {
-    return this.puzzle.areas
-      .all()
-      .some((area) => area.cells().has(coord) && area.cells().has(other));
+    return this.areaOf(coord) === this.areaOf(other);
+  }
+
+  private areaOf(coord: Coord): Area {
+    return this.puzzle.areas.all().find((area) => area.cells().has(coord))!;
   }
 
   private symbolOf(coord: Coord): string {
     if (this.puzzle.dots.some((dot) => dot.equals(coord))) {
       return '◉';
     }
-    if (this.puzzle.isPrefilledCell(coord)) return '■';
-    return this.puzzle.image.get(coord).color === 'black' ? '◾' : '◻';
+    const area = this.areaOf(coord);
+    return cellSymbol(area.kind, area.color);
   }
 
   private draw(symbolOf: SymbolOf, kinds: WallKind[]): string {
@@ -190,7 +194,7 @@ class CharGrid {
     const corner = new Coord(row, col);
     const arms = directions
       .filter((direction) => this.charAt(corner.goTo(direction)) !== ' ')
-      .map((direction) => direction[0].toUpperCase())
+      .map(initialOf)
       .join('');
     const vertical = this.isDouble(corner, ['north', 'south']) ? '2' : '1';
     const horizontal = this.isDouble(corner, ['east', 'west']) ? '2' : '1';
