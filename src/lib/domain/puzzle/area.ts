@@ -42,10 +42,12 @@ function requireOneColor(pixels: Pixel[]): Color {
 }
 
 export class AreaStore {
+  readonly image: Image;
   private readonly areas: Area[];
   private readonly prefilledCells: CoordSet;
 
   constructor(image: Image, prefilledCells: CoordSet) {
+    this.image = image;
     this.prefilledCells = prefilledCells;
     this.areas = this.findAreas(image);
   }

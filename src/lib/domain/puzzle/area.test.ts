@@ -161,4 +161,10 @@ describe('AreaStore', () => {
       ]);
     });
   });
+
+  it('keeps the image it is born from', () => {
+    const image = new Image([[1, 0]]);
+
+    expect(new AreaStore(image, CoordSet.empty()).image).toBe(image);
+  });
 });
