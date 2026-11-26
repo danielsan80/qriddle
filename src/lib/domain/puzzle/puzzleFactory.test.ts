@@ -2,8 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { Image } from '../image';
 import { createRandom } from '../../util';
 import { config } from '../../config';
-import { PathDigger } from './pathDigger';
-import { Puzzle } from './puzzle';
+import { aPuzzle } from './puzzle.mother';
 import { PuzzleFactory } from './puzzleFactory';
 
 describe('PuzzleFactory', () => {
@@ -18,12 +17,7 @@ describe('PuzzleFactory', () => {
 
   it('creates the puzzle with the random of the seed', () => {
     expect(puzzleFactory.create(qr, 'seed', 50)).toEqual(
-      Puzzle.create(
-        qr,
-        createRandom('seed'),
-        50,
-        new PathDigger(config.puzzleGeneration),
-      ),
+      aPuzzle({ qr, seed: 'seed', prefillPercentage: 50 }),
     );
   });
 });
