@@ -52,7 +52,7 @@ export class AreaStore {
     this.areas = this.findAreas(image);
   }
 
-  private isPrefilled(coord: Coord): boolean {
+  isPrefilled(coord: Coord): boolean {
     return this.prefilledCells.has(coord);
   }
 

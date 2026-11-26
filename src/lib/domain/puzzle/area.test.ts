@@ -160,6 +160,14 @@ describe('AreaStore', () => {
         CoordSet.create([new Coord(0, 0), new Coord(1, 0)]),
       ]);
     });
+
+    it('tells whether a cell is prefilled', () => {
+      const image = new Image([[1, 1]]);
+      const store = new AreaStore(image, CoordSet.create([new Coord(0, 0)]));
+
+      expect(store.isPrefilled(new Coord(0, 0))).toBe(true);
+      expect(store.isPrefilled(new Coord(0, 1))).toBe(false);
+    });
   });
 
   it('keeps the image it is born from', () => {

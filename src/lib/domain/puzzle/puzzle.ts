@@ -8,29 +8,27 @@ import { type RandomFn } from './random';
 
 export class Puzzle {
   readonly qr: Image;
-  readonly image: Image;
   readonly areas: AreaStore;
   readonly dots: Coord[];
   readonly prefilledModules: CoordSet;
-  private readonly prefilledCells: CoordSet;
   private readonly edges: EdgeStore;
 
   private constructor(
     qr: Image,
-    image: Image,
     areas: AreaStore,
     edges: EdgeStore,
     dots: Coord[],
     prefilledModules: CoordSet,
-    prefilledCells: CoordSet,
   ) {
     this.qr = qr;
-    this.image = image;
     this.areas = areas;
     this.edges = edges;
     this.dots = dots;
     this.prefilledModules = prefilledModules;
-    this.prefilledCells = prefilledCells;
+  }
+
+  get image(): Image {
+    return this.areas.image;
   }
 
   static create(
@@ -44,20 +42,10 @@ export class Puzzle {
       prefillPercentage,
       random,
     );
-    const prefilledCells = prefilledModules.x2();
-    const image = qr.x2();
-    const areas = new AreaStore(image, prefilledCells);
+    const areas = new AreaStore(qr.x2(), prefilledModules.x2());
     const edges = pathDigger.dig(areas, random);
     const dots = chooseDots(areas, random);
-    return new Puzzle(
-      qr,
-      image,
-      areas,
-      edges,
-      dots,
-      prefilledModules,
-      prefilledCells,
-    );
+    return new Puzzle(qr, areas, edges, dots, prefilledModules);
   }
 
   hasWall(coord: Coord, direction: Direction): boolean {
@@ -65,6 +53,6 @@ export class Puzzle {
   }
 
   isPrefilledCell(coord: Coord): boolean {
-    return this.prefilledCells.has(coord);
+    return this.areas.isPrefilled(coord);
   }
 }
