@@ -59,7 +59,7 @@ it. `bin/install` clones it when missing: read it to see what it does.
 
 ```
 src/lib/domain/image     Coord, Direction, Image — the QR grid as a value object
-src/lib/domain/puzzle    Areas, edges, dots, and the maze carving (path.ts)
+src/lib/domain/puzzle    Areas, edges, dots, and the maze carving (pathDigger.ts)
 src/lib/render           Canvas rendering and the two-page A4 PDF
 src/lib/browser          Card state serialised into the URL hash (lz-string)
 src/views                One view per step of the wizard

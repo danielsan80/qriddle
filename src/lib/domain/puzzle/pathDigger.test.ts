@@ -3,19 +3,18 @@ import { Coord, CoordSet, Image } from '../image';
 import { createRandom } from '../../util';
 import { config } from '../../config';
 import { AreaStore } from './area';
-import { EdgeStore } from './edge';
+import { type EdgeStore } from './edge';
 import { EdgeStoreDriver } from './edge.driver';
-import { digPaths, openPrefilledAreas } from './path';
+import { PathDigger } from './pathDigger';
 
 function dig(image: Image, seed: string, prefilledCells: CoordSet): EdgeStore {
-  const areas = new AreaStore(image, prefilledCells);
-  const edges = EdgeStore.walled(image);
-  openPrefilledAreas(areas, edges);
-  digPaths(areas, edges, createRandom(seed), config.puzzleGeneration);
-  return edges;
+  return new PathDigger(config.puzzleGeneration).dig(
+    new AreaStore(image, prefilledCells),
+    createRandom(seed),
+  );
 }
 
-describe('digPaths', () => {
+describe('PathDigger', () => {
   it('produces same result with same seed', () => {
     const image = new Image([
       [1, 1, 1],
@@ -106,39 +105,13 @@ describe('digPaths', () => {
       new Coord(1, 1),
     ]);
 
-    it('opens the prefilled cells', () => {
-      const areas = new AreaStore(image, prefilledCells);
-      const edges = EdgeStore.walled(image);
-
-      openPrefilledAreas(areas, edges);
-
-      const insideTheModule = [
-        [new Coord(0, 0), 'east'],
-        [new Coord(0, 0), 'south'],
-        [new Coord(1, 1), 'north'],
-        [new Coord(1, 1), 'west'],
-      ] as const;
-
-      expect(
-        insideTheModule.map(
-          ([coord, direction]) => edges.get(coord, direction).hasWall,
-        ),
-      ).toEqual([false, false, false, false]);
-    });
-
-    it('walls the prefilled cells from the area to solve', () => {
+    it('opens the prefilled module inside and walls it from the area to solve', () => {
       const edges = dig(image, 'seed', prefilledCells);
 
-      const towardsTheAreaToSolve = [
-        [new Coord(0, 1), 'east'],
-        [new Coord(1, 1), 'east'],
-      ] as const;
-
-      expect(
-        towardsTheAreaToSolve.map(
-          ([coord, direction]) => edges.get(coord, direction).hasWall,
-        ),
-      ).toEqual([true, true]);
+      expect(new EdgeStoreDriver(edges).wallMap()).toEqual([
+        ['NW', 'NE', 'NEW', 'NEW'],
+        ['SW', 'ES', 'SW', 'ES'],
+      ]);
     });
   });
 });
