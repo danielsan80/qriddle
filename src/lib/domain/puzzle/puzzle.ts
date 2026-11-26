@@ -2,9 +2,8 @@ import { Coord, CoordSet, Image, type Direction } from '../image';
 import { AreaStore } from './area';
 import { chooseDots } from './dot';
 import { type EdgeStore } from './edge';
-import { PathDigger } from './pathDigger';
+import { type PathDigger } from './pathDigger';
 import { choosePrefilledModules } from './prefill';
-import { type PuzzleConfig } from './puzzleConfig';
 import { type RandomFn } from './random';
 
 export class Puzzle {
@@ -38,7 +37,7 @@ export class Puzzle {
     qr: Image,
     random: RandomFn,
     prefillPercentage: number,
-    puzzleConfig: PuzzleConfig,
+    pathDigger: PathDigger,
   ): Puzzle {
     const prefilledModules = choosePrefilledModules(
       qr,
@@ -48,7 +47,7 @@ export class Puzzle {
     const prefilledCells = prefilledModules.x2();
     const image = qr.x2();
     const areas = new AreaStore(image, prefilledCells);
-    const edges = new PathDigger(puzzleConfig).dig(areas, random);
+    const edges = pathDigger.dig(areas, random);
     const dots = chooseDots(areas, random);
     return new Puzzle(
       qr,

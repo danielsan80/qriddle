@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { Image } from '../image';
 import { createRandom } from '../../util';
 import { config } from '../../config';
+import { PathDigger } from './pathDigger';
 import { Puzzle } from './puzzle';
 import { ALL_WALLS, PuzzleText } from './puzzleText.testing';
 
@@ -11,7 +12,12 @@ describe('PuzzleText', () => {
     [1, 0],
   ]);
   const puzzleText = PuzzleText.create(
-    Puzzle.create(qr, createRandom('seed'), 0, config.puzzleGeneration),
+    Puzzle.create(
+      qr,
+      createRandom('seed'),
+      0,
+      new PathDigger(config.puzzleGeneration),
+    ),
   );
 
   it('draws all the walls without the cells', () => {
@@ -26,7 +32,7 @@ describe('PuzzleText', () => {
         new Image([[0, 1]]),
         createRandom('seed'),
         0,
-        config.puzzleGeneration,
+        new PathDigger(config.puzzleGeneration),
       ),
     );
 
@@ -48,7 +54,7 @@ describe('PuzzleText', () => {
         new Image([[0, 1]]),
         createRandom('seed'),
         0,
-        config.puzzleGeneration,
+        new PathDigger(config.puzzleGeneration),
       ),
     );
 

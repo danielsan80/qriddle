@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { Coord, CoordSet, Image } from '../image';
 import { createRandom } from '../../util';
 import { config } from '../../config';
+import { PathDigger } from './pathDigger';
 import { Puzzle } from './puzzle';
 import { PuzzleDriver } from './puzzle.driver';
 import { ALL_WALLS } from './puzzleText.testing';
@@ -14,7 +15,12 @@ describe('Puzzle', () => {
     ]);
 
     expect(
-      Puzzle.create(qr, createRandom('seed'), 0, config.puzzleGeneration).image,
+      Puzzle.create(
+        qr,
+        createRandom('seed'),
+        0,
+        new PathDigger(config.puzzleGeneration),
+      ).image,
     ).toEqual(qr.x2());
   });
 
@@ -25,7 +31,12 @@ describe('Puzzle', () => {
     ]);
 
     expect(
-      Puzzle.create(qr, createRandom('seed'), 0, config.puzzleGeneration).qr,
+      Puzzle.create(
+        qr,
+        createRandom('seed'),
+        0,
+        new PathDigger(config.puzzleGeneration),
+      ).qr,
     ).toBe(qr);
   });
 
@@ -40,7 +51,7 @@ describe('Puzzle', () => {
       qr,
       createRandom('fixed-seed'),
       0,
-      config.puzzleGeneration,
+      new PathDigger(config.puzzleGeneration),
     );
 
     expect(new PuzzleDriver(puzzle).toText().full()).toBe(
@@ -65,9 +76,14 @@ describe('Puzzle', () => {
   it('goes straight whenever it can with a straight bias of 1', () => {
     const qr = new Image([[1, 1, 1]]);
 
-    const puzzle = Puzzle.create(qr, createRandom('seed'), 0, {
-      biasStraight: 1,
-    });
+    const puzzle = Puzzle.create(
+      qr,
+      createRandom('seed'),
+      0,
+      new PathDigger({
+        biasStraight: 1,
+      }),
+    );
 
     expect(new PuzzleDriver(puzzle).toText().full()).toBe(
       [
@@ -90,13 +106,13 @@ describe('Puzzle', () => {
       qr,
       createRandom('test-seed'),
       0,
-      config.puzzleGeneration,
+      new PathDigger(config.puzzleGeneration),
     );
     const puzzle2 = Puzzle.create(
       qr,
       createRandom('test-seed'),
       0,
-      config.puzzleGeneration,
+      new PathDigger(config.puzzleGeneration),
     );
 
     expect(new PuzzleDriver(puzzle1).toText().full()).toEqual(
@@ -114,13 +130,13 @@ describe('Puzzle', () => {
       qr,
       createRandom('seed-a'),
       0,
-      config.puzzleGeneration,
+      new PathDigger(config.puzzleGeneration),
     );
     const puzzle2 = Puzzle.create(
       qr,
       createRandom('seed-b'),
       0,
-      config.puzzleGeneration,
+      new PathDigger(config.puzzleGeneration),
     );
 
     expect(new PuzzleDriver(puzzle1).toText().full()).not.toEqual(
@@ -135,7 +151,7 @@ describe('Puzzle', () => {
       qr,
       createRandom('seed'),
       0,
-      config.puzzleGeneration,
+      new PathDigger(config.puzzleGeneration),
     );
 
     // prettier-ignore
@@ -167,7 +183,7 @@ describe('Puzzle', () => {
       qr,
       createRandom('seed'),
       0,
-      config.puzzleGeneration,
+      new PathDigger(config.puzzleGeneration),
     );
 
     // prettier-ignore
@@ -202,7 +218,7 @@ describe('Puzzle', () => {
       qr,
       createRandom('seed'),
       0,
-      config.puzzleGeneration,
+      new PathDigger(config.puzzleGeneration),
     );
 
     const area = puzzle.areas.at(0)!;
@@ -225,8 +241,12 @@ describe('Puzzle', () => {
 
     it('prefills no module at 0%', () => {
       expect(
-        Puzzle.create(qr, createRandom('seed'), 0, config.puzzleGeneration)
-          .prefilledModules,
+        Puzzle.create(
+          qr,
+          createRandom('seed'),
+          0,
+          new PathDigger(config.puzzleGeneration),
+        ).prefilledModules,
       ).toEqual(CoordSet.empty());
     });
 
@@ -240,7 +260,7 @@ describe('Puzzle', () => {
         qr,
         createRandom('seed'),
         20,
-        config.puzzleGeneration,
+        new PathDigger(config.puzzleGeneration),
       );
 
       expect(puzzle.prefilledModules).toEqual(
@@ -269,7 +289,7 @@ describe('Puzzle', () => {
         qr,
         createRandom('seed'),
         20,
-        config.puzzleGeneration,
+        new PathDigger(config.puzzleGeneration),
       );
 
       const prefilled: Coord[] = [];
@@ -293,7 +313,7 @@ describe('Puzzle', () => {
           qr,
           createRandom('seed'),
           percentage,
-          config.puzzleGeneration,
+          new PathDigger(config.puzzleGeneration),
         );
 
         for (const area of puzzle.areas.toSolve()) {
@@ -308,7 +328,7 @@ describe('Puzzle', () => {
           qr,
           createRandom('seed'),
           percentage,
-          config.puzzleGeneration,
+          new PathDigger(config.puzzleGeneration),
         );
 
         expect(new PuzzleDriver(puzzle).open2x2BlocksInAreasToSolve()).toEqual(
@@ -321,7 +341,7 @@ describe('Puzzle', () => {
           qr,
           createRandom('seed'),
           percentage,
-          config.puzzleGeneration,
+          new PathDigger(config.puzzleGeneration),
         );
 
         const smallAreas = puzzle.areas
@@ -336,7 +356,7 @@ describe('Puzzle', () => {
         qr,
         createRandom('seed'),
         50,
-        config.puzzleGeneration,
+        new PathDigger(config.puzzleGeneration),
       );
 
       const blackAreas = puzzle.areas
