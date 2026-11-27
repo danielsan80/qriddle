@@ -34,27 +34,34 @@ async function composeInnerPdf(
   const canvas = document.createElement('canvas');
   canvas.width = widthPx;
   canvas.height = heightPx;
-  const ctx = canvas.getContext('2d')!;
 
-  const bg = await loadImage(innerSvgUrl);
-  ctx.fillStyle = PAPER_COLOR;
-  ctx.fillRect(0, 0, widthPx, heightPx);
-  ctx.drawImage(bg, 0, 0, widthPx, heightPx);
-
-  const puzzleCanvas = document.createElement('canvas');
-  new CanvasPainter(puzzleCanvas).paint(puzzleDrawer.draw(puzzle));
-
-  const puzzleW = widthPx * (PUZZLE_WIDTH_MM / A4_WIDTH_MM);
-  const puzzleH = puzzleW * (puzzleCanvas.height / puzzleCanvas.width);
-  ctx.drawImage(
-    puzzleCanvas,
-    (widthPx - puzzleW) / 2,
-    (heightPx - puzzleH) / 2,
-    puzzleW,
-    puzzleH,
-  );
+  const background = await loadImage(innerSvgUrl);
+  const map = document.createElement('canvas');
+  new CanvasPainter(map).paint(puzzleDrawer.draw(puzzle));
+  paintInnerPage(canvas.getContext('2d')!, background, map);
 
   return canvas;
+}
+
+export function paintInnerPage(
+  context: CanvasRenderingContext2D,
+  background: CanvasImageSource,
+  map: HTMLCanvasElement,
+): void {
+  const { width, height } = context.canvas;
+  context.fillStyle = PAPER_COLOR;
+  context.fillRect(0, 0, width, height);
+  context.drawImage(background, 0, 0, width, height);
+
+  const mapWidth = width * (PUZZLE_WIDTH_MM / A4_WIDTH_MM);
+  const mapHeight = mapWidth * (map.height / map.width);
+  context.drawImage(
+    map,
+    (width - mapWidth) / 2,
+    (height - mapHeight) / 2,
+    mapWidth,
+    mapHeight,
+  );
 }
 
 export async function renderInnerPdfPreview(
