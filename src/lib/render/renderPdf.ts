@@ -10,7 +10,7 @@ import outerSvgUrl from '../../assets/outer/outer.svg?url';
 
 const A4_WIDTH_MM = 210;
 const A4_HEIGHT_MM = 297;
-const PUZZLE_WIDTH_MM = 100;
+export const PUZZLE_WIDTH_MM = 100;
 // A4 @300dpi
 export const A4_PX_W = 2480;
 export const A4_PX_H = 3508;
